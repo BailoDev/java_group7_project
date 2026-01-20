@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Student Management System</h1>
+            </div>
+            <div class="auth-info" id="authInfo">
+                <i class="fas fa-user"></i>
+                <span>Not Authenticated</span>
+                <button onclick="login()" class="btn-login">Login</button>
+            </div>
+        </header>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>Login to System</h2>
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Role:</label>
+                        <div class="role-options">
+                            <label class="role-option">
+                                <input type="radio" name="role" value="admin" checked>
+                                <i class="fas fa-user-shield"></i> Admin
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="role" value="instructor">
+                                <i class="fas fa-chalkboard-teacher"></i> Instructor
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="role" value="student">
+                                <i class="fas fa-user-graduate"></i> Student
+                            </label>
+                        </div>
+                    </div>
+                    <button onclick="performLogin()" class="btn-primary">Login</button>
+                </div>
+                <div class="demo-credentials">
+                    <h4>Demo Credentials:</h4>
+                    <p><strong>Admin:</strong> admin / admin123</p>
+                    <p><strong>Instructor:</strong> instructor / instructor123</p>
+                    <p><strong>Student:</strong> student / student123</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul>
+                <li class="active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </li>
+                <li onclick="showSection('students')">
+                    <i class="fas fa-users"></i> Students
+                </li>
+                <li onclick="showSection('courses')">
+                    <i class="fas fa-book"></i> Courses
+                </li>
+                <li onclick="showSection('enrollments')">
+                    <i class="fas fa-clipboard-list"></i> Enrollments
+                </li>
+                <li onclick="showSection('reports')">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </li>
+                <li onclick="showSection('api')">
+                    <i class="fas fa-code"></i> API Documentation
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="studentCount">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="courseCount">0</h3>
+                            <p>Total Courses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="enrollmentCount">0</h3>
+                            <p>Total Enrollments</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button onclick="showSection('students'); addNewStudent();" class="btn-action">
+                            <i class="fas fa-user-plus"></i> Add Student
+                        </button>
+                        <button onclick="showSection('courses'); addNewCourse();" class="btn-action">
+                            <i class="fas fa-book-medical"></i> Add Course
+                        </button>
+                        <button onclick="showSection('enrollments'); addNewEnrollment();" class="btn-action">
+                            <i class="fas fa-user-graduate"></i> Enroll Student
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Students Management</h2>
+                    <button onclick="addNewStudent()" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Student
+                    </button>
+                </div>
+                <div id="studentForm" class="form-container" style="display: none;">
+                    <!-- Form will be loaded here by JavaScript -->
+                </div>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> Courses Management</h2>
+                    <button onclick="addNewCourse()" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Course
+                    </button>
+                </div>
+                <div id="courseForm" class="form-container" style="display: none;">
+                    <!-- Form will be loaded here by JavaScript -->
+                </div>
+                <div class="table-container">
+                    <table id="coursesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credit Hours</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coursesTableBody">
+                            <!-- Data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Enrollments Section -->
+            <section id="enrollments" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Enrollments Management</h2>
+                    <button onclick="addNewEnrollment()" class="btn-primary">
+                        <i class="fas fa-plus"></i> New Enrollment
+                    </button>
+                </div>
+                <div id="enrollmentForm" class="form-container" style="display: none;">
+                    <!-- Form will be loaded here by JavaScript -->
+                </div>
+                <div class="table-container">
+                    <table id="enrollmentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Enrollment Date</th>
+                                <th>Grade</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="enrollmentsTableBody">
+                            <!-- Data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- API Documentation Section -->
+            <section id="api" class="content-section">
+                <h2><i class="fas fa-code"></i> API Documentation</h2>
+                <div class="api-info">
+                    <h3>Base URL: <code>http://localhost:8080/api</code></h3>
+                    
+                    <div class="api-endpoint">
+                        <h4><span class="method get">GET</span> /students</h4>
+                        <p>Get all students</p>
+                        <code>curl -X GET http://localhost:8080/api/students</code>
+                    </div>
+
+                    <div class="api-endpoint">
+                        <h4><span class="method post">POST</span> /students</h4>
+                        <p>Create a new student</p>
+                        <code>curl -X POST -H "Content-Type: application/json" -d '{"name":"John","email":"john@example.com","department":"CS"}' http://localhost:8080/api/students</code>
+                    </div>
+
+                    <div class="api-endpoint">
+                        <h4><span class="method put">PUT</span> /students/{id}</h4>
+                        <p>Update a student</p>
+                        <code>curl -X PUT -H "Content-Type: application/json" -d '{"name":"John Updated","email":"john.updated@example.com","department":"CS"}' http://localhost:8080/api/students/1</code>
+                    </div>
+
+                    <div class="api-endpoint">
+                        <h4><span class="method delete">DELETE</span> /students/{id}</h4>
+                        <p>Delete a student</p>
+                        <code>curl -X DELETE http://localhost:8080/api/students/1</code>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Student Management System &copy; 2024 | Spring Boot + JavaScript Frontend</p>
+            <p>API Status: <span id="apiStatus" class="status-offline">Checking...</span></p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/student.js"></script>
+    <script src="/js/course.js"></script>
+    <script src="/js/enrollment.js"></script>
+</body>
+</html>
